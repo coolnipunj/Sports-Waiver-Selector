@@ -1,6 +1,14 @@
-# Sports Waiver-Wire Recommender
+# 🏈 Sports Waiver-Wire ML Recommender
 
-> Production-grade fantasy football waiver-wire recommender with gradient-boosted ranking, explainability, and drift monitoring.
+[![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/downloads/)
+[![FastAPI](https://img.shields.io/badge/FastAPI-0.100+-green.svg)](https://fastapi.tiangolo.com/)
+[![React](https://img.shields.io/badge/React-18.0+-blue.svg)](https://reactjs.org/)
+[![MLflow](https://img.shields.io/badge/MLflow-2.0+-orange.svg)](https://mlflow.org/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+
+> **Production-grade fantasy football waiver-wire recommender** with gradient-boosted ranking, explainability, and drift monitoring.
+
+🚀 **Live Demo:** [API Docs](http://localhost:8000/docs) | [Frontend](http://localhost:5173) | [MLflow](http://localhost:5000)
 
 ## 🎯 Problem & Impact
 

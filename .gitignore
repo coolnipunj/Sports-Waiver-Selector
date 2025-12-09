@@ -1,0 +1,98 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+ENV/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Environment
+.env
+.env.local
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# MLflow
+mlruns/
+mlartifacts/
+
+# Feast
+feature_repo/data/
+feature_repo/registry.db
+
+# Data
+data/
+*.csv
+*.parquet
+*.db
+*.sqlite
+*.sqlite3
+
+# Logs
+logs/
+*.log
+
+# API Keys and Secrets
+*.key
+*.pem
+secrets/
+.secrets/
+
+# Process IDs
+*.pid
+
+# Node modules (frontend)
+node_modules/
+web/node_modules/
+
+# Build outputs
+web/dist/
+web/build/
+
+# OS
+.DS_Store
+Thumbs.db
+*.sqlite
+
+# Logs
+*.log
+logs/
+
+# Testing
+.coverage
+.pytest_cache/
+htmlcov/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Docker
+*.env.docker
+
+# Monitoring
+grafana/data/
+prometheus/data/

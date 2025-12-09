@@ -1,0 +1,27 @@
+# Worker service Dockerfile
+FROM python:3.11-slim
+
+WORKDIR /app
+
+# Install system dependencies
+RUN apt-get update && apt-get install -y \
+    gcc \
+    g++ \
+    && rm -rf /var/lib/apt/lists/*
+
+# Copy requirements
+COPY pyproject.toml ./
+
+# Install Python dependencies
+RUN pip install --no-cache-dir uv && \
+    uv pip install --system --no-cache -e .
+
+# Copy application code
+COPY services/ ./services/
+COPY pipelines/ ./pipelines/
+
+# Create data directory
+RUN mkdir -p /app/data
+
+# Run RQ worker
+CMD ["rq", "worker", "--url", "$REDIS_URL", "default"]

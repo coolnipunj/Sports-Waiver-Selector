@@ -1,0 +1,51 @@
+name: Weekly ETL
+
+on:
+  schedule:
+    # Run every Tuesday at 2 AM UTC (after MNF)
+    - cron: '0 2 * * 2'
+  workflow_dispatch:  # Manual trigger
+
+jobs:
+  etl:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: "3.11"
+      
+      - name: Install dependencies
+        run: |
+          curl -LsSf https://astral.sh/uv/install.sh | sh
+          uv venv
+          source .venv/bin/activate
+          uv pip install -e .
+      
+      - name: Run data ingestion
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        run: |
+          source .venv/bin/activate
+          python -m pipelines.etl.ingest --seasons 2024
+      
+      - name: Run data validation
+        run: |
+          source .venv/bin/activate
+          python -m pipelines.etl.validate
+      
+      - name: Build features
+        run: |
+          source .venv/bin/activate
+          python -m pipelines.etl.feature_engineering
+      
+      - name: Notify on failure
+        if: failure()
+        uses: 8398a7/action-slack@v3
+        with:
+          status: ${{ job.status }}
+          text: 'Weekly ETL failed!'
+          webhook_url: ${{ secrets.SLACK_WEBHOOK }}
